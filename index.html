@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 22nd Birthday, My Lady 💗</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;font-family:Georgia,"Times New Roman",serif}
+  body{
+    overflow-x:hidden;color:#5a2942;
+    background:radial-gradient(circle at 20% 10%,#fff 0 8%,transparent 28%),
+               radial-gradient(circle at 90% 20%,#ffe8f1 0 10%,transparent 30%),
+               linear-gradient(135deg,#ffd9e7,#fff1f7 48%,#fbd0e2);
+  }
+  .wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 16px;position:relative}
+  .card{
+    width:min(760px,100%);padding:38px 25px 32px;text-align:center;
+    background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.85);
+    border-radius:30px;box-shadow:0 22px 70px rgba(139,48,91,.18);
+    backdrop-filter:blur(12px);position:relative;z-index:2;
+  }
+  .tiny{letter-spacing:4px;text-transform:uppercase;font-size:12px;color:#b65b82}
+  h1{font-size:clamp(42px,9vw,76px);line-height:.95;margin:13px 0 8px;color:#b52f68;text-shadow:0 5px 20px rgba(181,47,104,.18)}
+  h2{font-size:clamp(23px,5vw,35px);margin:0 0 18px;color:#7f3153}
+  .age{display:inline-flex;align-items:center;justify-content:center;width:94px;height:94px;border-radius:50%;
+       background:linear-gradient(145deg,#ff86b3,#e94d88);color:#fff;font-size:38px;font-weight:bold;
+       box-shadow:0 12px 30px rgba(218,70,127,.3);margin:8px 0 22px}
+  .message{max-width:620px;margin:0 auto;font-size:18px;line-height:1.8}
+  .message p{margin:13px 0}
+  .signature{font-size:20px;margin-top:25px;color:#a33461;font-style:italic}
+  button{
+    margin-top:22px;border:0;border-radius:999px;padding:13px 22px;font-size:15px;
+    color:#fff;background:linear-gradient(90deg,#e9508b,#ba3c70);cursor:pointer;
+    box-shadow:0 9px 22px rgba(186,60,112,.25);transition:.2s
+  }
+  button:hover{transform:translateY(-2px)}
+  .hint{font-family:Arial,sans-serif;font-size:12px;color:#9a6478;margin-top:9px}
+  .heart{position:fixed;bottom:-30px;font-size:18px;animation:float 8s linear infinite;opacity:.65;z-index:1;pointer-events:none}
+  @keyframes float{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.7}100%{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+  .spark{position:fixed;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff;animation:twinkle 2.8s ease-in-out infinite;z-index:1}
+  @keyframes twinkle{0%,100%{transform:scale(.2);opacity:.2}50%{transform:scale(1.4);opacity:1}}
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
+  footer{font-family:Arial,sans-serif;font-size:11px;color:#a76c83;margin-top:25px}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="wrap">
+  <div class="card">
+    <div class="tiny">A little birthday page made just for you</div>
+    <h1>Happy Birthday</h1>
+    <h2>My Lady 💗</h2>
+    <div class="age">22</div>
+
+    <div class="message">
+      <p>Today isn't just another day — it's the day a truly beautiful soul came into this world. 🌸</p>
+      <p>
+        My Lady, as you step into <b>22</b>, I hope this new chapter brings you
+        all the happiness your heart can hold. May your smile stay bright,
+        your dreams grow bigger, and every little wish you make find its way
+        to you at exactly the right time. ✨
+      </p>
+      <p>
+        You deserve soft moments, genuine laughter, beautiful surprises,
+        peaceful nights, and people who always remind you how special you are.
+        Never forget that you are precious, lovable, and wonderfully you. 🦋
+      </p>
+      <p>
+        So today, forget the worries, wear your prettiest smile, enjoy every
+        little moment, and let yourself be celebrated. Because <b>22 looks
+        beautiful on you.</b> 🎀
+      </p>
+      <p>Happy 22nd Birthday, My Lady. May this year be your sweetest one yet. 💕🎂</p>
+    </div>
+
+    <div class="signature">With lots of warm wishes,<br><b>Your Frnd</b> 💌</div>
+
+    <button id="musicBtn">🎵 Play a little birthday music</button>
+    <div class="hint">Tap once to start the gentle birthday tune.</div>
+    <footer>Made with a little love, a lot of wishes, and plenty of pink. 💗</footer>
+  </div>
+</div>
+
+<script>
+  // Floating hearts and sparkles
+  const hearts=["💗","💕","💖","🌸","🎀","✨"];
+  for(let i=0;i<22;i++){
+    const e=document.createElement("div"); e.className="heart"; e.textContent=hearts[i%hearts.length];
+    e.style.left=Math.random()*100+"vw"; e.style.animationDelay=(Math.random()*8)+"s";
+    e.style.animationDuration=(6+Math.random()*6)+"s"; e.style.fontSize=(14+Math.random()*16)+"px";
+    document.body.appendChild(e);
+  }
+  for(let i=0;i<24;i++){
+    const e=document.createElement("div"); e.className="spark";
+    e.style.left=Math.random()*100+"vw"; e.style.top=Math.random()*100+"vh";
+    e.style.animationDelay=(Math.random()*3)+"s"; document.body.appendChild(e);
+  }
+
+  // Reliable iPhone/Safari-friendly music using a generated WAV data URL.
+  // The tune is synthesized offline into a small audio file, then played by HTMLAudioElement.
+  const musicBtn=document.getElementById("musicBtn");
+  let audio=null;
+
+  function makeWavDataUrl(){
+    const sampleRate=22050;
+    const notes=[261.63,261.63,293.66,261.63,349.23,329.63,
+                 261.63,261.63,293.66,261.63,392.00,349.23];
+    const noteDur=.42, gap=.02, loops=2;
+    const total=Math.floor(sampleRate*(notes.length*noteDur*loops));
+    const buffer=new ArrayBuffer(44+total*2);
+    const view=new DataView(buffer);
+    const writeStr=(o,s)=>{for(let i=0;i<s.length;i++)view.setUint8(o+i,s.charCodeAt(i))};
+    writeStr(0,"RIFF"); view.setUint32(4,36+total*2,true); writeStr(8,"WAVE");
+    writeStr(12,"fmt "); view.setUint32(16,16,true); view.setUint16(20,1,true);
+    view.setUint16(22,1,true); view.setUint32(24,sampleRate,true);
+    view.setUint32(28,sampleRate*2,true); view.setUint16(32,2,true);
+    view.setUint16(34,16,true); writeStr(36,"data"); view.setUint32(40,total*2,true);
+
+    let pos=44, idx=0;
+    for(let l=0;l<loops;l++){
+      for(const f of notes){
+        const count=Math.floor(sampleRate*noteDur);
+        for(let i=0;i<count;i++){
+          const t=i/sampleRate;
+          const env=Math.min(1,t/.025)*Math.min(1,(noteDur-t)/.08);
+          const wave=Math.sin(2*Math.PI*f*t)*.55+
+                     Math.sin(2*Math.PI*f*2*t)*.12+
+                     Math.sin(2*Math.PI*f*3*t)*.05;
+          const v=Math.max(-1,Math.min(1,wave*env*.42));
+          view.setInt16(pos,v*32767,true); pos+=2; idx++;
+        }
+      }
+    }
+    let binary="";
+    const bytes=new Uint8Array(buffer);
+    const chunk=0x8000;
+    for(let i=0;i<bytes.length;i+=chunk){
+      binary+=String.fromCharCode(...bytes.subarray(i,Math.min(i+chunk,bytes.length)));
+    }
+    return "data:audio/wav;base64,"+btoa(binary);
+  }
+
+  function toggleMusic(){
+    if(!audio){
+      audio=new Audio(makeWavDataUrl());
+      audio.loop=true;
+      audio.volume=.45;
+      audio.addEventListener("play",()=>musicBtn.textContent="⏸ Pause the birthday music");
+      audio.addEventListener("pause",()=>musicBtn.textContent="🎵 Play a little birthday music");
+      audio.addEventListener("ended",()=>musicBtn.textContent="🎵 Play a little birthday music");
+    }
+    if(audio.paused){
+      const promise=audio.play();
+      if(promise && promise.catch){
+        promise.catch(()=>{
+          musicBtn.textContent="🎵 Tap again to play";
+          alert("Please tap the music button once more to allow the birthday music.");
+        });
+      }
+    }else{
+      audio.pause();
+    }
+  }
+  musicBtn.addEventListener("click",toggleMusic);
+
+  // Confetti when page opens
+  const canvas=document.getElementById("confetti"),ctx=canvas.getContext("2d");
+  let pieces=[];
+  function resize(){canvas.width=innerWidth;canvas.height=innerHeight} resize(); addEventListener("resize",resize);
+  for(let i=0;i<110;i++) pieces.push({x:Math.random()*innerWidth,y:-Math.random()*innerHeight,
+    s:4+Math.random()*7,v:1+Math.random()*3,r:Math.random()*Math.PI*2,vr:(Math.random()-.5)*.12});
+  function confetti(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p=>{
+      p.y+=p.v;p.r+=p.vr;if(p.y>canvas.height+20)p.y=-20;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);
+      ctx.fillStyle=["#f06b9a","#ffd1e1","#d84c82","#fff","#f5a6c4"][Math.floor(Math.random()*5)];
+      ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*1.5);ctx.restore();
+    });requestAnimationFrame(confetti);
+  } confetti();
+</script>
+</body>
+</html>
